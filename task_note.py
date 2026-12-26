@@ -7,8 +7,8 @@ import sublime
 import sublime_plugin
 
 SETTINGS = "TaskNotes.sublime-settings"
-NEW_TOPIC = "+ новая тема"
-TEMPORARY = "~ временное"
+NEW_TOPIC = "+ new topic"
+TEMPORARY = "~ temporary"
 
 
 def folder(key, default):
@@ -48,7 +48,7 @@ class TaskNoteCommand(sublime_plugin.WindowCommand):
         self.window.show_quick_panel(items, done)
 
     def ask_name(self):
-        view = self.window.show_input_panel("Тема:", "", self.create, None, None)
+        view = self.window.show_input_panel("Topic:", "", self.create, None, None)
         self.window.focus_view(view)
 
     def create(self, name):
