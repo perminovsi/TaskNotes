@@ -17,11 +17,11 @@ def folder(key, default):
 
 
 def tasks_dir():
-    return folder("tasks_dir", "~/notes/tasks")
+    return folder("tasks_dir", "~/.notes/tasks")
 
 
 def scratch_dir():
-    return folder("scratch_dir", "~/notes/scratch")
+    return folder("scratch_dir", "~/.notes/scratch")
 
 
 def task_files():
@@ -32,20 +32,20 @@ class TaskNoteCommand(sublime_plugin.WindowCommand):
     def run(self):
         os.makedirs(tasks_dir(), exist_ok=True)
         files = sorted(task_files(), key=os.path.getmtime, reverse=True)
-        items = [os.path.basename(f)[:-3] for f in files] + [NEW_TOPIC, TEMPORARY]
+        items = [NEW_TOPIC, TEMPORARY] + [os.path.basename(f)[:-3] for f in files]
 
         def done(i):
             if i == -1:
                 return
-            if i < len(files):
-                self.window.open_file(files[i])
-            elif i == len(files):
+            if i == 0:
                 # the quick panel has to close before the input panel is shown
                 sublime.set_timeout(self.ask_name, 0)
-            else:
+            elif i == 1:
                 self.temporary()
+            else:
+                self.window.open_file(files[i - 2])
 
-        self.window.show_quick_panel(items, done)
+        self.window.show_quick_panel(items, done, selected_index=0)
 
     def ask_name(self):
         view = self.window.show_input_panel("Topic:", "", self.create, None, None)

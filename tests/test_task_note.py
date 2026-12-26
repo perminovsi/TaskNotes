@@ -36,8 +36,8 @@ class Window:
     def open_file(self, path):
         self.opened.append(path)
 
-    def show_quick_panel(self, items, done):
-        self.items, self.done = items, done
+    def show_quick_panel(self, items, done, selected_index=-1):
+        self.items, self.done, self.selected = items, done, selected_index
 
     def show_input_panel(self, caption, text, submit, change, cancel):
         self.submit = submit
@@ -97,8 +97,10 @@ class TaskNoteTest(unittest.TestCase):
         self.new_topic("new")
         os.utime(old, (time.time() - 100, time.time() - 100))
         self.command.run()
-        self.assertTrue(self.window.items[0].endswith("_new"))
-        self.window.done(1)
+        self.assertEqual(self.window.items[:2], [task_note.NEW_TOPIC, task_note.TEMPORARY])
+        self.assertEqual(self.window.selected, 0)
+        self.assertTrue(self.window.items[2].endswith("_new"))
+        self.window.done(3)
         self.assertEqual(self.window.opened[-1], old)
 
     def test_temporary_file_is_not_listed(self):

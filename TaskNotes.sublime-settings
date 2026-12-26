@@ -1,7 +1,7 @@
 {
     // Файлы по темам и задачам
-    "tasks_dir": "~/notes/tasks",
+    "tasks_dir": "~/.notes/tasks",
 
     // Временные файлы без темы
-    "scratch_dir": "~/notes/scratch"
+    "scratch_dir": "~/.notes/scratch"
 }
